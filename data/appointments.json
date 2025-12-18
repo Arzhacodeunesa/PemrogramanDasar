@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "patient_name": "FAHMI UNESA",
+    "doctor_id": 1,
+    "doctor_name": "Dr. Ahmad Santoso",
+    "appointment_date": "2024-01-25 10:00:00",
+    "status": "confirmed",
+    "notes": "Pemeriksaan rutin",
+    "created_at": "2024-01-20 09:00:00"
+  },
+  {
+    "id": 2,
+    "patient_name": "ARZHA UNESA",
+    "doctor_id": 2,
+    "doctor_name": "Dr. Sari Dewi",
+    "appointment_date": "2024-01-26 14:30:00",
+    "status": "confirmed",
+    "notes": "Konsultasi kesehatan",
+    "created_at": "2024-01-21 11:00:00"
+  },
+  {
+    "id": 3,
+    "patient_name": "VENA UNESA",
+    "doctor_id": 3,
+    "doctor_name": "Dr. Budi Pratama",
+    "appointment_date": "2024-01-27 09:15:00",
+    "status": "confirmed",
+    "notes": "Pemeriksaan umum",
+    "created_at": "2024-01-22 14:00:00"
+  }
+]

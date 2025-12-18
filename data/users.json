@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "username": "dokter",
+    "password": "dokter123",
+    "name": "Dr. Demo Dokter",
+    "role": "doctor",
+    "email": "dokter@example.com",
+    "phone": "081234567890",
+    "specialization": "Umum",
+    "created_at": "2024-01-01 08:00:00"
+  },
+  {
+    "id": 2,
+    "username": "staff",
+    "password": "staff123",
+    "name": "Staff Demo",
+    "role": "staff",
+    "email": "staff@example.com",
+    "phone": "081298765432",
+    "specialization": null,
+    "created_at": "2024-01-01 08:00:00"
+  },
+  {
+    "id": 3,
+    "username": "admin",
+    "password": "admin123",
+    "name": "Admin Sistem",
+    "role": "admin",
+    "email": "admin@example.com",
+    "phone": "081112223334",
+    "specialization": null,
+    "created_at": "2024-01-01 08:00:00"
+  },
+  {
+    "id": 4,
+    "username": "pasien1",
+    "password": "pasien123",
+    "name": "Pasien Demo",
+    "role": "patient",
+    "email": "pasien@example.com",
+    "phone": "081555666777",
+    "specialization": null,
+    "created_at": "2024-01-01 08:00:00"
+  }
+]
