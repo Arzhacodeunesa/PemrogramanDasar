@@ -6,15 +6,21 @@
     "user_id": 1
   },
   {
-    "id": 2,
-    "name": "Dr. Sari Dewi",
-    "specialization": "Anak",
-    "user_id": null
-  },
-  {
     "id": 3,
     "name": "Dr. Budi Pratama",
     "specialization": "Bedah",
     "user_id": null
+  },
+  {
+    "id": 3,
+    "name": "vena",
+    "specialization": "mata",
+    "user_id": null
+  },
+  {
+    "id": 4,
+    "user_id": 6,
+    "name": "arzha",
+    "specialization": "mata"
   }
 ]

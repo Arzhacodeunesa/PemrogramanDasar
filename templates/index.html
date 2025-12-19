@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Rumah Sakit UNESA</title>
+    <title>Sistem Rumah Sakit UNESA KTT</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
        
@@ -15,14 +15,14 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #bec9fa 0%, #eeeeee 100%);
             min-height: 100vh;
             color: #333;
             transition: background 0.3s, color 0.3s;
         }
 
         body.dark-mode {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(135deg, #0b1222 0%, #1e293b 100%);
             color: #e2e8f0;
         }
 
@@ -34,16 +34,51 @@
             justify-content: center;
             padding: 20px;
         }
+      
 
-        .login-container {
-            width: 100%;
-            max-width: 450px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-        }
+
+.login-page {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    background: #d4d4d4; 
+}
+
+.login-page .login-screen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-page .login-container {
+    width: 100%;
+    max-width: 450px;
+    background: rgba(60, 113, 134, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+}
+
+.login-page .login-container .login-header {
+    text-align: center;
+    margin-bottom: 30px;
+    word-break: break-word; 
+}
+
+
+body.dark-mode .login-page .login-container {
+    background: rgba(30, 41, 59, 0.95);
+}
 
         body.dark-mode .login-container {
             background: rgba(30, 41, 59, 0.95);
@@ -56,7 +91,7 @@
 
         .logo-icon {
             font-size: 60px;
-            color: #2563eb;
+            color: #375086;
             margin-bottom: 15px;
             animation: pulse 2s infinite;
         }
@@ -1364,7 +1399,6 @@
                             <option value="patient">Pasien</option>
                             <option value="doctor">Dokter</option>
                             <option value="staff">Staff</option>
-                            <option value="admin">Admin</option>
                         </select>
                     </div>
                     
@@ -1481,13 +1515,7 @@
                             <small>staff / staff123</small>
                         </div>
                     </div>
-                    <div class="demo-account" onclick="fillDemo('admin', 'admin123', 'admin')">
-                        <i class="fas fa-user-shield"></i>
-                        <div>
-                            <strong>Admin</strong>
-                            <small>admin / admin123</small>
-                        </div>
-                    </div>
+                
                     <div class="demo-account" onclick="fillDemo('pasien1', 'pasien123', 'patient')">
                         <i class="fas fa-user-injured"></i>
                         <div>
@@ -1581,9 +1609,7 @@
             <div class="modal-body">
                 <p>Pilih jenis data yang ingin di-export:</p>
                 <div class="export-options" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-                    <button class="btn btn-primary" onclick="exportPatientsExcel()">
-                        <i class="fas fa-users"></i> Data Pasien (Excel)
-                    </button>
+            
                     <button class="btn btn-success" onclick="exportDoctorsExcel()">
                         <i class="fas fa-user-md"></i> Data Dokter (Excel)
                     </button>
@@ -2476,9 +2502,7 @@
             `;
         }
         
-        // ===== CRUD FUNCTIONS =====
-        
-        // Pasien CRUD
+    
         async function showAddPatientModal() {
             const modalHTML = `
                 <div id="add-patient-modal" class="modal" style="display: flex;">

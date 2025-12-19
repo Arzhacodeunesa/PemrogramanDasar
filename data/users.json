@@ -42,5 +42,38 @@
     "phone": "081555666777",
     "specialization": null,
     "created_at": "2024-01-01 08:00:00"
+  },
+  {
+    "id": 5,
+    "username": "vena3",
+    "password": "123456",
+    "name": "arzha",
+    "email": "arzha@gmail.com",
+    "phone": "9999999",
+    "role": "patient",
+    "specialization": "",
+    "created_at": "2025-12-19 13:16:40"
+  },
+  {
+    "id": 6,
+    "username": "vena4",
+    "password": "123456",
+    "name": "arzha",
+    "email": "arzha9@gmail.com",
+    "phone": "9999999",
+    "role": "doctor",
+    "specialization": "mata",
+    "created_at": "2025-12-19 13:18:31"
+  },
+  {
+    "id": 7,
+    "username": "vena5",
+    "password": "123456",
+    "name": "arzha",
+    "email": "arzha9@gmail.com",
+    "phone": "9999999",
+    "role": "patient",
+    "specialization": "",
+    "created_at": "2025-12-19 13:20:14"
   }
 ]

@@ -118,7 +118,7 @@ def api_login():
             except Exception as e:
                 print(f"MySQL error: {e}")
         
-        # Fallback to JSON
+        
         users = load_json_data('users.json')
         user = next((u for u in users if u['username'] == username and u['password'] == password), None)
         
@@ -152,82 +152,79 @@ def api_login():
             'message': f'Server error: {str(e)}'
         }), 500
 
+from werkzeug.security import generate_password_hash
+
 @app.route('/api/register', methods=['POST'])
 def api_register():
-    """API endpoint for registration"""
+    """API endpoint for registration using MySQL"""
     try:
         data = request.json
         
         required_fields = ['username', 'password', 'name', 'email', 'phone', 'role']
         for field in required_fields:
             if field not in data:
-                return jsonify({
-                    'success': False,
-                    'message': f'Field {field} diperlukan!'
-                }), 400
-        
-        
+                return jsonify({'success': False, 'message': f'Field {field} diperlukan!'}), 400
+
         if data['password'] != data.get('confirm_password', ''):
-            return jsonify({
-                'success': False,
-                'message': 'Password tidak cocok!'
-            }), 400
-        
-        
+            return jsonify({'success': False, 'message': 'Password tidak cocok!'}), 400
+
         if len(data['password']) < 6:
-            return jsonify({
-                'success': False,
-                'message': 'Password minimal 6 karakter!'
-            }), 400
-        
-        
-        users = load_json_data('users.json')
-        
-        
-        if any(u['username'] == data['username'] for u in users):
-            return jsonify({
-                'success': False,
-                'message': 'Username sudah digunakan!'
-            }), 400
-        
+            return jsonify({'success': False, 'message': 'Password minimal 6 karakter!'}), 400
+
       
-        new_user = {
-            'id': len(users) + 1,
-            'username': data['username'],
-            'password': data['password'],
-            'name': data['name'],
-            'email': data['email'],
-            'phone': data['phone'],
-            'role': data['role'],
-            'specialization': data.get('specialization'),
-            'created_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        }
+        conn = get_db_connection()
+        if not conn:
+            return jsonify({'success': False, 'message': 'Database connection failed'}), 500
+
+        cursor = conn.cursor(dictionary=True)
+
         
-        users.append(new_user)
-        save_json_data('users.json', users)
+        cursor.execute("SELECT * FROM users WHERE username = %s", (data['username'],))
+        if cursor.fetchone():
+            cursor.close()
+            conn.close()
+            return jsonify({'success': False, 'message': 'Username sudah digunakan!'}), 400
+
         
-        
+        hashed_password = generate_password_hash(data['password'])
+        cursor.execute("""
+            INSERT INTO users (username, password, name, email, phone, role, specialization, created_at)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        """, (
+            data['username'],
+            hashed_password,
+            data['name'],
+            data['email'],
+            data['phone'],
+            data['role'],
+            data.get('specialization'),
+            datetime.now()
+        ))
+
+        user_id = cursor.lastrowid  
+        conn.commit()
+
+       
         if data['role'] == 'doctor':
-            doctors = load_json_data('doctors.json')
-            doctors.append({
-                'id': len(doctors) + 1,
-                'user_id': new_user['id'],
-                'name': data['name'],
-                'specialization': data.get('specialization', 'Umum')
-            })
-            save_json_data('doctors.json', doctors)
-        
-        return jsonify({
-            'success': True,
-            'message': 'Pendaftaran berhasil! Silakan login.'
-        })
-        
+            cursor.execute("""
+                INSERT INTO doctors (user_id, name, specialization)
+                VALUES (%s, %s, %s)
+            """, (
+                user_id,
+                data['name'],
+                data.get('specialization', 'Umum')
+            ))
+            conn.commit()
+
+        cursor.close()
+        conn.close()
+
+        return jsonify({'success': True, 'message': 'Pendaftaran berhasil! Silakan login.'}), 201
+
     except Exception as e:
         print(f"Register error: {e}")
-        return jsonify({
-            'success': False,
-            'message': f'Server error: {str(e)}'
-        }), 500
+        return jsonify({'success': False, 'message': f'Server error: {str(e)}'}), 500
+
 
 @app.route('/api/logout', methods=['POST'])
 def api_logout():
@@ -1082,4 +1079,9 @@ if __name__ == '__main__':
     print("✓ Server starting on http://localhost:5000")
     print("=" * 60)
     
+    if __name__ == '__main__':
+     with app.app_context():
+        init_data()  # run initialization inside app context
+    
     app.run(debug=True, port=5000, host='0.0.0.0')
+
